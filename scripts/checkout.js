@@ -1,27 +1,25 @@
 import {cart,removeFromCart} from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
-let cartSummaryHTML='';
+let cartSummaryText='';
 cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
-    let matchingProduct;
-    products.forEach((product) => {
-      if(product.id === productId){
-        matchingProduct = product;
-      }
-
-    });
-    
-    cartSummaryHTML+=
+  const matchingProduct = products.find(product => product.id === productId);
+ if(!matchingProduct) return;
+    // console.log(matchingProduct);
+    // console.log('productId:',productId);
+    // console.log('matchingProduct',matchingProduct);
+    // console.log(products);
+    cartSummaryText+=
        `  <div class="cart-item-container js-cart-item-container-${matchingProduct.id} ">
             <div class="delivery-date">
               Delivery date: Tuesday, June 21
             </div>
 
-            <div class="cart-item-details-grid">
+              <div class="cart-item-details-grid">
               <img class="product-image"
-                src="${matchingProduct.image}">
+               src="${matchingProduct.image}">
 
               <div class="cart-item-details">
                 <div class="product-name">
@@ -90,7 +88,7 @@ cart.forEach((cartItem) => {
             </div>
           </div>`
 });
-document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
+document.querySelector('.js-order-summary').innerHTML = cartSummaryText;
 
 document.querySelectorAll('.js-delete-link').forEach((link) => {
   link.addEventListener('click' , () => {
@@ -99,7 +97,7 @@ document.querySelectorAll('.js-delete-link').forEach((link) => {
     console.log(cart);
 
    const container= document.querySelector(`.js-cart-item-container-${productId}`);
-   container.remove();
+   if (container) container.remove();
   })
 }
 )
