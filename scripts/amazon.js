@@ -90,13 +90,15 @@ products.forEach((product)=>{
           </button>
         </div>`
 });
-
+ 
     function updateCartQuantity(){
-        let cartQuantity=0;
+         let cartQuantity=0;
         cart.forEach((cartItem) => {
       cartQuantity+=cartItem.quantity;
 
   });
+   
+  console.log('cart Quantity' , cartQuantity);
       document.querySelector('.js-cart-quantity').innerHTML=cartQuantity;
     }
   document.querySelector('.js-products-grid').innerHTML=productsHTML;
