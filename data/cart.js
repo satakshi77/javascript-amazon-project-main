@@ -42,3 +42,12 @@ export function removeFromCart(productId) {
     saveToStorage();
   }
 }
+
+export function updateDeliveryOption(productId,deliveryOptionId){
+
+   let matchingItem = cart.find(item => item.productId === productId);
+
+   matchingItem.deliveryOptionId = deliveryOptionId;
+
+   saveToStorage();
+}
