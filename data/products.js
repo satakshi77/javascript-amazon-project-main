@@ -87,6 +87,16 @@ class clothing extends Product{
 //   });
 // console.log(product1);
 
+  // const date=new Date();
+  // console.log(date);
+  // console.log(date.toLocaleTimeString());
+  // const obj3 ={
+  //   method:()=>{
+  //     console.log(this);
+  //   }
+  // }
+ 
+
 export const products = [
 
    {
