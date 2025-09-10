@@ -26,7 +26,10 @@ cart.forEach((cartItem) => {
     // console.log('productId:',productId);
     // console.log('matchingProduct',matchingProduct);
     // console.log(products);
-
+   if (!matchingProduct) {
+    console.log(`Product not found for ID: ${productId}`);
+    return; // Skip this cart item
+  }
    
 
     const deliveryOption = getDeliveryOptions(deliveryOptionId);
