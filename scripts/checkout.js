@@ -23,19 +23,35 @@ import { loadCart } from '../data/cart.js';
 
 //0 });
 
-Promise.all([loadProductsFetch(),
-    new Promise((resolve) =>{
-      loadCart(() =>{
-         resolve();
-      });
-   })
+async function loadPage(){
+   
 
- ]).then((values) =>{
-   console.log(values);
+    await loadProductsFetch();
+    const val=await new Promise((resolve) =>{
+      loadCart(() =>{
+         resolve('val3');
+      });
+   });
     renderOrderSummary();
    renderPaymentSummary();
+   return 'val2';
+}
+ loadPage();
+// Promise.all([
+//    loadProductsFetch(),
 
- });
+//    new Promise((resolve) =>{
+//       loadCart(() =>{
+//          resolve();
+//       });
+//    })
+
+//  ]).then((values) =>{
+//    console.log(values);
+//     renderOrderSummary();
+//    renderPaymentSummary();
+
+//  });
 // new Promise((resolve) =>{
 //    loadProducts(() =>{
 //       resolve('val1');
