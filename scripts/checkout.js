@@ -24,14 +24,21 @@ import { loadCart } from '../data/cart.js';
 //0 });
 
 async function loadPage(){
-   
-
-    await loadProductsFetch();
-    const val=await new Promise((resolve) =>{
+    try{
+      // throw 'error1';
+   await loadProductsFetch();
+   const val=await new Promise((resolve,reject) =>{
+      // throw 'error2';
       loadCart(() =>{
+        // reject('error3');
          resolve('val3');
       });
    });
+
+    }catch(error){
+       console.log('Unexpected error. Please try again later.');
+    }
+
     renderOrderSummary();
    renderPaymentSummary();
    return 'val2';
